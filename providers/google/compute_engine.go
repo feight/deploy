@@ -25,8 +25,7 @@ func (t *GCETarget) Deploy() {
 	t.Stop()
 
 	dockerCmd := exec.Command(
-		"sudo",
-		"docker",
+		"/usr/bin/docker",
 		"run", "-d",
 		"--name", t.serviceName,
 		"--restart=always",
@@ -76,7 +75,7 @@ func (t *GCETarget) TailLogs() {
 		"ssh",
 		"--zone", t.Zone, t.InstanceName,
 		"--project", t.ProjectId,
-		"--command", exec.Command("sudo", "docker", "logs", "-f", t.serviceName).String(),
+		"--command", exec.Command("/usr/bin/docker", "logs", "-f", t.serviceName).String(),
 	)
 
 	cmd.Env = os.Environ()
@@ -96,8 +95,8 @@ func (t *GCETarget) Stop() {
 		"--zone", t.Zone, t.InstanceName,
 		"--project", t.ProjectId,
 		"--command", fmt.Sprintf("%s && %s",
-			exec.Command("sudo", "docker", "stop", t.serviceName).String(),
-			exec.Command("sudo", "docker", "rm", t.serviceName).String()),
+			exec.Command("/usr/bin/docker", "stop", t.serviceName).String(),
+			exec.Command("/usr/bin/docker", "rm", t.serviceName).String()),
 	)
 
 	cmd.Env = os.Environ()
