@@ -143,7 +143,8 @@
                                 "description": "Use Cloud Run as target.",
                                 "required": [
                                     "region",
-                                    "projectId"
+                                    "projectId",
+                                    "serviceAccount"
                                 ],
                                 "additionalProperties": false,
                                 "properties": {

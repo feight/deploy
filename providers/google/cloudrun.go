@@ -20,7 +20,7 @@ type CloudRunTarget struct {
 	Memory            string   `enum:"512Mi,1Gi,2Gi,4Gi,8Gi" description:"Set a memory limit."`
 	Concurrency       int      `description:"Set the maximum number of concurrent requests allowed per container instance."`
 	MaxInstances      int      `description:"The maximum number of container instances for this Revision."`
-	ServiceAccount    string
+	ServiceAccount    string   `required:"true"`
 }
 
 func (t *CloudRunTarget) Text() string {
