@@ -55,14 +55,14 @@ func (t *CloudRunTarget) Deploy() {
 	} else {
 		cmd.Args = append(cmd.Args, "--no-use-http2")
 	}
+	if t.ServiceAccount != "" {
+		cmd.Args = append(cmd.Args, "--service-account", t.ServiceAccount)
+	}
 	for _, val := range t.Secrets {
 		cmd.Args = append(cmd.Args, fmt.Sprintf("--update-secrets=%s", val))
 	}
 	for _, val := range t.CloudSqlInstances {
 		cmd.Args = append(cmd.Args, fmt.Sprintf("--add-cloudsql-instances=%s", val))
-	}
-	if t.ServiceAccount != "" {
-		cmd.Args = append(cmd.Args, "--service-account", t.ServiceAccount)
 	}
 
 	cmd.Env = os.Environ()
