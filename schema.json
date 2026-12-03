@@ -216,6 +216,9 @@
                                             "null"
                                         ]
                                     },
+                                    "serviceAccount": {
+                                        "type": "string"
+                                    },
                                     "useHttp2": {
                                         "description": "Enable HTTP2 end-to-end. Please see https://cloud.google.com/run/docs/configuring/http2.",
                                         "type": "boolean"
